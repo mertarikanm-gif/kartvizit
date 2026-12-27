@@ -30,8 +30,8 @@ var T=[[],[],[],[]],i;for(i=0;i<13;i++){var s=sekil(i);T[0].push(boya(s,8,0));T[
 var GR=tuval(160,48);(function(){var x=GR.getContext('2d');for(var i=0;i<2600;i++){var b=Math.random();x.fillStyle=b<.62?'rgba(120,146,164,'+R(.05,.2)+')':'rgba(255,255,255,'+R(.4,1)+')';var q=R(.5,1.5);x.fillRect(R(0,160),R(0,48),q,q)}})();
 function yigin(el,az,cok,z){var c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;pointer-events:none;z-index:'+z;el.appendChild(c);return{el:el,c:c,az:az,cok:cok,S:3}}
 P=[yigin(M,4,20,3),yigin(V,1.4,9,3)];
-function kurY(p){var w=p.el.clientWidth,k=W<700?.68:1,n=Math.ceil(w/p.S)+1,i,a=R(0,9),b=R(0,9);p.w=w;p.n=n;p.U=30;p.h=new Float32Array(n);p.t=new Float32Array(n);p.d=new Float32Array(n);
- for(i=0;i<n;i++){var x=i*p.S,u=Math.min(x,w-x),q=.74+.15*Math.sin(x/97+a)+.09*Math.sin(x/41+b)+.05*Math.sin(x/19+a*2);q*=Math.pow(Math.min(1,(u+1.5)/26),.5);p.t[i]=p.cok*k*q;p.h[i]=DOLU?p.t[i]*.9:p.az*k*q}
+function kurY(p){var w=p.el.clientWidth,k=W<700?.68:1,n=Math.round(w/3)+1,i,a=R(0,9),b=R(0,9);p.w=w;p.n=n;p.S=w/(n-1);p.U=30;p.h=new Float32Array(n);p.t=new Float32Array(n);p.d=new Float32Array(n);
+ for(i=0;i<n;i++){var x=i*p.S,u=Math.max(0,Math.min(x,w-x)),q=.74+.15*Math.sin(x/97+a)+.09*Math.sin(x/41+b)+.05*Math.sin(x/19+a*2);q*=Math.pow(Math.min(1,(u+1.5)/26),.5);p.t[i]=p.cok*k*q;p.h[i]=DOLU?p.t[i]*.9:p.az*k*q}
  p.c.width=(w+16)*D;p.c.height=(p.U+16)*D;p.c.style.width=w+16+'px';p.c.style.height=p.U+16+'px';p.c.style.left='-8px';p.c.style.top=-p.U+'px';p.kir=1}
 function dus(p,x,r){var j,m=x/p.S,g=r*1.5/p.S+1.3,a=Math.max(0,Math.floor(m-g*3)),b=Math.min(p.n-1,Math.ceil(m+g*3)),bos=1-p.h[Math.max(0,Math.min(p.n-1,Math.round(m)))]/(p.t[Math.max(0,Math.min(p.n-1,Math.round(m)))]+.01);if(bos<=0)return;for(j=a;j<=b;j++)p.h[j]+=r*.34*(.25+bos)*Math.exp(-(j-m)*(j-m)/(2*g*g));p.kir=1}
 function yumusat(p){var h=p.h,d=p.d,i;for(i=0;i<p.n;i++){var l=h[Math.max(0,i-1)],r=h[Math.min(p.n-1,i+1)];d[i]=Math.min(p.t[i]*1.12,h[i]+(l+r-2*h[i])*.12)}p.h=d;p.d=h}
